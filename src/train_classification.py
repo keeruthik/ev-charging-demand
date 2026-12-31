@@ -20,27 +20,25 @@ from imblearn.over_sampling import RandomOverSampler, SMOTE, ADASYN
 from imblearn.pipeline import Pipeline as ImbPipeline
 
 # ---------- 1. DIAGNOSTIC ----------
-print("="*60)
-print("DIAGNOSTIC: unique values per categorical feature")
-print("="*60)
+
 df = pd.read_csv("data/processed/features.csv")
 for col in ['Location', 'ChargerType', 'ChargerCompany', 'UserID']:
     if col in df.columns:
         print(f"{col:16s}: {df[col].nunique()} unique -> {df[col].unique()[:5]}")
 
 # ---------- 2. Prepare X / y ----------
-median_demand = df['Demand'].median()
+median_demand = df['Demand'].median() #The middle value when all values are arranged in ascending order.
 df['Is_High_Demand'] = (df['Demand'] >= median_demand).astype(int)
 print(f"\nMedian demand threshold: {median_demand:.2f}")
-print("Class balance:\n", df['Is_High_Demand'].value_counts(normalize=True).to_dict())
+
 
 drop_cols = ['Demand', 'Duration', 'StartDatetime', 'UserID', 'Is_High_Demand']
 X = df.drop(columns=[c for c in drop_cols if c in df.columns])
 y = df['Is_High_Demand']
 
-cat_cols = X.select_dtypes(exclude=['number']).columns.tolist()
-num_cols = X.select_dtypes(include=['number']).columns.tolist()
-print(f"\nCat cols: {cat_cols}\nNum cols: {num_cols}")
+cat_cols = X.select_dtypes(exclude=['number']).columns.tolist() #excludes numerical columns.
+num_cols = X.select_dtypes(include=['number']).columns.tolist() #includes numerical columns.
+
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
@@ -101,8 +99,7 @@ def run_sweep(y_tr, y_te, label, resampler_names):
                 'F1': f1_score(y_te, y_pred, zero_division=0),
                 'ROC_AUC': roc_auc_score(y_te, y_proba),
             })
-            print(f"  {model_name:13s} ROC-AUC={rows[-1]['ROC_AUC']:.4f} "
-                  f"F1={rows[-1]['F1']:.4f}")
+          
 
 # --- Experiment 1: median split (50/50) ---
 run_sweep(y_train, y_test, "Median 50/50",

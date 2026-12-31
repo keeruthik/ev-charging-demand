@@ -19,9 +19,6 @@ def load_and_clean_data(input_path, output_path):
         df['EndDatetime'] = df['EndDatetime'].fillna(df['EndDay'].astype(str) + ' ' + df['EndTime'].astype(str))
         
     # 3. Parse Datetimes
-    # The screenshot showed StartDatetime has seconds, EndDatetime might not.
-    # pd.to_datetime format='mixed' handles varying formats robustly in pandas 2.0+
-    # If you are on older pandas, use infer_datetime_format=True
     print("Parsing datetime columns...")
     
     # Combine StartDay + StartTime just in case StartDatetime has missing values

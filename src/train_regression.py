@@ -37,8 +37,8 @@ def main():
     )
 
     preprocessor = ColumnTransformer([
-        ('num', StandardScaler(), num_cols),
-        ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols)
+        ('num', StandardScaler(), num_cols), # numerical value into common scale
+        ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols) # ML needs numerical inputs
     ])
 
     # All 6 required regression models
@@ -74,16 +74,21 @@ def main():
         rmse = np.sqrt(mse)
         r2 = r2_score(y_test, y_pred)
 
+        # MAE - Mean Absolute Error , average absolute difference between actual and predicted values
+        # MSE - Mean Squared Error ,average of squared prediction errors.
+        # RMSE , Rooted MSE , MSE is expressed in squared units, whereas RMSE brings the error back to the original unit of the target variable.
+       # R² tells us how well the model explains the variation in the actual target values.
+
         results.append({
             "Model": name, "MAE": round(mae, 4),
             "MSE": round(mse, 4), "RMSE": round(rmse, 4), "R2": round(r2, 4)
         })
-        print(f"{name:<20} {mae:>8.3f} {mse:>10.3f} {rmse:>8.3f} {r2:>8.4f}")
+        print(f"{name:<20} {mae:>8.3f} {mse:>10.3f} {rmse:>8.3f} {r2:>8.4f}") #prints the model's performance in a neatly aligned format.
 
         # Save each pipeline
         os.makedirs("models", exist_ok=True)
         safe_name = name.lower().replace(" ", "_")
-        joblib.dump(pipe, f"models/reg_{safe_name}.pkl")
+        joblib.dump(pipe, f"models/reg_{safe_name}.pkl") #Saves the trained pipeline as a .pkl file.
 
         if r2 > best_r2:
             best_r2 = r2

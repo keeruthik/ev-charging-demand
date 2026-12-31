@@ -449,18 +449,11 @@ elif selected == "Explainability":
             else:
                 st.info("Run `py src/explain.py` to generate SHAP chart.")
 
-    # ---------- 2. SHAP Beeswarm ----------
-    if os.path.exists("reports/shap_clf_summary.png"):
-        st.markdown("### 2. Feature Impact Direction (SHAP Beeswarm)")
-        st.caption("Red = high feature value, Blue = low feature value. Position = impact on prediction.")
-        with st.container(border=True):
-            st.image("reports/shap_clf_summary.png", use_container_width=True)
 
-    st.markdown("---")
 
     # ---------- 3. LIME Local Examples in 3 Columns ----------
        # ---------- 3. LIME Local Examples in 3 Columns ----------
-    st.markdown("### 3. Local Explanation — Individual Sessions (LIME)")
+    st.markdown("### 2. Local Explanation — Individual Sessions (LIME)")
     st.caption("Explains specific session predictions — why the model chose High vs Normal demand.")
 
     if os.path.exists("reports/lime_examples.md"):
